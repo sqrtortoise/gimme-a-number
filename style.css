@@ -1,0 +1,22 @@
+/* Two flat colours, as in the app. Nothing moves and nothing loads from elsewhere. */
+@font-face { font-family: Archivo; src: url(Archivo.ttf); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; min-height: 100vh; background: var(--ink); font: 500 1.125rem/1.5 Archivo, system-ui, sans-serif; color: var(--paper); }
+.help { --ink: #cf2b0e; --paper: #f7f2e8; }
+.privacy { --ink: #1c37c4; --paper: #eceee9; }
+a { color: inherit; text-underline-offset: .15em; }
+a:focus-visible { outline: 3px solid; outline-offset: 3px; }
+
+/* The poster: one huge character, its colours swapping where the page's two colours meet. */
+.poster { position: relative; height: clamp(340px, 46vw, 460px); overflow: hidden; }
+.layer { position: absolute; inset: 0; display: grid; place-items: center; padding-top: 44px; background: var(--paper); color: var(--ink); }
+.layer + .layer { background: var(--ink); color: var(--paper); clip-path: inset(56% 0 0); }
+.layer span { font-size: clamp(290px, 40vw, 410px); font-weight: 900; font-stretch: 125%; line-height: 1; }
+nav { position: absolute; z-index: 1; inset: 0 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 24px; padding: 18px 24px; color: var(--ink); font-weight: 650; }
+nav > * { padding: 8px 0; }
+
+main { max-width: 40rem; margin: auto; padding: 24px 24px 72px; }
+h1 { margin: 0 0 20px; font-size: clamp(2.2rem, 7vw, 3.2rem); font-weight: 800; line-height: 1.05; letter-spacing: -.02em; }
+h2 { margin: 34px 0 4px; font-size: 1.3rem; font-weight: 750; line-height: 1.25; }
+p { margin: 0 0 12px; }
